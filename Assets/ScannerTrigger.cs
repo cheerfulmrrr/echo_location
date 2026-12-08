@@ -43,7 +43,7 @@ public class ScannerTrigger : MonoBehaviour
             scannerMaterial.SetVector("_WorldPos", originPos);
         }
 
-        // НАПРЯМУЮ ИЩЕМ ВРАГОВ:
+        // потом получше изучить и наверное переписать эту часть кода:
         // Ищем все коллайдеры в радиусе волны
         Collider[] hitColliders = Physics.OverlapSphere(originPos, maxRadius);
         foreach (var hitCollider in hitColliders)
@@ -52,7 +52,7 @@ public class ScannerTrigger : MonoBehaviour
             EnemyAI enemy = hitCollider.GetComponent<EnemyAI>();
             if (enemy != null)
             {
-                // Напрямую передаем врагу КУДА бежать
+                // Напрямую передаем врагу куда бежать
                 enemy.HearScanDirectly(originPos);
             }
         }

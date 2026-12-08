@@ -47,16 +47,15 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    // Этот метод теперь вызывается игроком напрямую и передает точные координаты игрока!
+    //тут надо наверное переписать потом
+    // Этот метод вызывается игроком напрямую и передает точные координаты игрока
     public void HearScanDirectly(Vector3 targetPosition)
     {
         isInvestigating = true;
         waitTimer = 0f;
 
-        // Даем агенту команду бежать в РЕАЛЬНУЮ точку игрока
+        // Даем агенту команду бежать в реальную точку игрока
         agent.SetDestination(targetPosition);
-
-        Debug.Log($"Враг услышал скан напрямую! Бежит в точку: {targetPosition}");
     }
 
     private void GetNewPatrolPoint()
